@@ -220,5 +220,4 @@ namespace async_tcp_server
             Console.WriteLine($"Client {e.GetHashCode()} Disconnect");
         }
     }
-}
-```
+}```
