@@ -149,4 +149,3 @@ namespace async_TcpClient
         }
     }
 }
-```
