@@ -28,8 +28,10 @@ namespace async_TcpClient
             Client.OnError += (object sender, Exception e) => { Console.WriteLine(e.ToString()); };
 
             /* Connect
-             * Connect to a server.
+             * Connect to a server without encryption.
             bool Connect(string Ip, int Port, TimeSpan Timeout, int BufferSize = 1024)
+             * Connect to a server with encryption.
+             * If keysize is equal to 0 HenkTcp will automatically get the right KeySize.
             bool Connect(string Ip, int Port, TimeSpan Timeout, string Password, string Salt = "HenkTcpSalt", int Iterations = 10000, int KeySize = 0, int BufferSize = 1024)
             bool Connect(string Ip, int Port, TimeSpan Timeout, SymmetricAlgorithm Algorithm, byte[] EncryptionKey, int BufferSize = 1024)
              */
