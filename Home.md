@@ -1,4 +1,5 @@
 Welcome to the EasyTcp wiki!
+I am working hard on te wiki, please wait for the more advanced stuff.
 
 First download the [nuget package](https://www.nuget.org/packages/EasyTcp/).
 
