@@ -4,7 +4,9 @@ First download the [nuget package](https://www.nuget.org/packages/EasyTcp/).
 
 # Getting started
 Add `using EasyTcp;` for the Message and Encryption class. The message class is used by the event handler DataReceived.
+
 Add `using EasyTcp.Client;` for the EasyTcpClient class.
+
 Add `using EasyTcp.Server;` for the EasyTcpServer class;
 
 Example of a simple server wich print the length of the received data:
