@@ -100,8 +100,7 @@ private static void ClientConnected(object sender, Socket e)
     Console.WriteLine("Client connected");
 }
 ```
-Banning/Kicking clients from the server.
-Example:
+Banning/Kicking clients from the server:
 ```cs
 static void Main(string[] args)
 {
@@ -153,6 +152,67 @@ static void Main(string[] args)
 }
 ```
 ## Client
+Disconnects can be detected with an event handler but also with Client.IsConnected:
+```cs
+EasyTcpClient Client = new EasyTcpClient();
 
+Client.OnDisconnect += (object sender, EasyTcpClient e) => Console.WriteLine("Cliend disconnected");
 
+bool Connected = Client.IsConnected;
+```
 
+Disconnect from server:
+```cs
+EasyTcpClient Client = new EasyTcpClient();
+Client.Connect("127.0.0.1",1000,TimeSpan.FromSeconds(1));
+
+//Disconnect from server.
+Client.Disconnect(false);//This does not fire OnDisconnect.
+Client.Disconnect(true);//This fires OnDisconnect.
+```
+
+## Message
+When receiving a message the class Message is passed.
+Message contains many funtions, Example:
+```cs
+private static void DataReceived(object sender, Message e)
+{
+    //Server: Return the sender as Socket.
+    //Client: Return the client Socket.
+    Socket Sender = e.Socket;
+
+    byte[] ReceivedData = e.Data;
+
+    //When send a string with Client.Send(string) the string can be get like this:
+    //string ReceivedString = e.GetString;
+
+    //int ReceivedInt = e.GetInt; //This also works with an int and other supported variables.
+
+    //Send a reply to the sender.
+    e.Reply("Reply!");
+}
+```
+
+## Encryption
+EasyTcp also contains support for encryption. The encryption can be used with many algorithms.
+Every send method has a Encrypted option:
+Reply:ReplyEncrypted
+Send:SendEncrypted
+Broadcast:BroadcastEncrypted
+SenAndGetReply:SenAndGetReplyEncrypted
+
+These funtions will encrypt the passed data end then send it.
+But before these functions can do that we need to set up the encryption.
+The encryption can be set up like this:
+```cs
+EasyTcpServer Server = new EasyTcpServer() { Encryption = new Encryption(Aes.Create(), PASSWORD, SALT) };
+EasyTcpClient Client = new EasyTcpClient() { Encryption = new Encryption(Aes.Create(), PASSWORD, SALT) };
+
+//OR
+Server.Start(IP,PORT,MAXCONNECTIONS,new Encryption(Aes.Create(), PASSWORD, SALT));
+Client.Connect(IP,PORT,TIMEOUT, new Encryption(Aes.Create(), PASSWORD, SALT));
+
+//OR
+Server.Encryption = new Encryption(Aes.Create(), PASSWORD, SALT);
+Client.Encryption = new Encryption(Aes.Create(), PASSWORD, SALT);
+```
