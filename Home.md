@@ -4,7 +4,7 @@ I am working hard on te wiki, please wait for the more advanced stuff.
 First download the [nuget package](https://www.nuget.org/packages/EasyTcp/).
 
 # Getting started
-Add the namespace "EasyTcp" for the Message and Encryption class. The message class is used by the event handler DataReceived. The Encryption class when working with encryption.
+Add the namespace "EasyTcp" for the Message and Encryption class. The message class is used by the event handler DataReceived. The Encryption class is used when working with encryption.
 
 Add the namespace "EasyTcp.Client" for the EasyTcpClient class.
 
