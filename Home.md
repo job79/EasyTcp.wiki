@@ -435,4 +435,13 @@ ReplyEncrypted(byte[] Data)
 
 Reply(short Data)
 Reply(int Data)
+Reply(long Data)
+Reply(double Data)
+Reply(float Data)
+Reply(bool Data)
+Reply(char Data)
+Reply(string Data)
+Reply(byte[] Data)
+
+string ClientIP
 ```
