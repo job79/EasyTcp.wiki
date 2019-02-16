@@ -236,7 +236,7 @@ private static void DataReceived(object sender, Message e)
 More advanced stuff about the encryption class can be found [here](https://github.com/GHenkje/EasyEncrypt/wiki).
 
 # All functions and variables
-Because it is difficult to write the perfect examples for everyone i created a simple summary of all the functions and my documentation.
+Because it is difficult to write the perfect examples for everyone i created a simple summary of all the functions and copied my documentation.
 ## EasyTcpServer
 ```cs
 //Triggerd when a new client connect's.
