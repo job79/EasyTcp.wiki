@@ -31,7 +31,7 @@ namespace EasyTcpExampleServer
             Server.Start(System.Net.IPAddress.Any,999,1000);
             Server.DataReceived += DataReceived;//Set event for DataReceived.
 
-            System.Threading.Tasks.Task.Delay(-1);//Don't exit the console.
+            System.Threading.Tasks.Task.Delay(-1).Wait();//Don't exit the console.
         }
 
         private static void DataReceived(object sender, Message e)
