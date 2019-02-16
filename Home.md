@@ -338,6 +338,7 @@ event EventHandler<EasyTcpClient> OnDisconnect
 event EventHandler<Exception> OnError
 
 Encoding Encoding
+
 Encryption Encryption
 
 bool Connect(string IP, ushort Port, TimeSpan Timeout, Encryption Encryption, int MaxDataSize = 10240)
@@ -393,7 +394,9 @@ Message SendAndGetReply(byte[] Data, TimeSpan Timeout)
 ## Message
 ```cs
 readonly Socket Socket
+
 readonly Encoding Encoding
+
 readonly Encryption Encryption
 
 byte[] Data
@@ -444,4 +447,22 @@ Reply(string Data)
 Reply(byte[] Data)
 
 string ClientIP
+```
+## Encryption
+```cs
+Encryption(SymmetricAlgorithm Algorithm)
+Encryption(SymmetricAlgorithm Algorithm, byte[] Key)
+Encryption(SymmetricAlgorithm Algorithm, string Password, string Salt, int Iterations = 10000)
+Encryption(SymmetricAlgorithm Algorithm, int KeySize, string Password, string Salt, int Iterations = 10000)
+
+string Encrypt(string Text)
+string Encrypt(string Text, Encoding Encoder)
+byte[] Encrypt(byte[] Data)
+
+string Decrypt(string Text)
+string Decrypt(string Text, Encoding Encoder)
+byte[] Decrypt(byte[] Data)
+
+static byte[] CreateKey(int KeySize, string Password, string Salt, int Iterations = 10000)
+static byte[] CreateKey(SymmetricAlgorithm Algorithm, string Password, string Salt, int Iterations = 10000)
 ```
