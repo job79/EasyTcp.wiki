@@ -196,10 +196,15 @@ private static void DataReceived(object sender, Message e)
 ## Encryption
 EasyTcp also contains support for encryption. The encryption can be used with many algorithms.
 Every send method has a Encrypted option:
+
 Reply:ReplyEncrypted
+
 Send:SendEncrypted
+
 Broadcast:BroadcastEncrypted
+
 SenAndGetReply:SenAndGetReplyEncrypted
+
 
 These funtions will encrypt the passed data end then send it.
 But before these functions can do that we need to set up the encryption.
@@ -216,3 +221,89 @@ Client.Connect(IP,PORT,TIMEOUT, new Encryption(Aes.Create(), PASSWORD, SALT));
 Server.Encryption = new Encryption(Aes.Create(), PASSWORD, SALT);
 Client.Encryption = new Encryption(Aes.Create(), PASSWORD, SALT);
 ```
+
+When received the message, the message class can decrypt them:
+```cs
+private static void DataReceived(object sender, Message e)
+{
+    byte[] ReceivedData = e.DataDecrypted;
+
+    string ReceivedString = e.GetStringDecrypted;
+    //Etc...
+}
+```
+
+More advanced stuff about the encryption class can be found [here](https://github.com/GHenkje/EasyEncrypt/wiki).
+
+# Overloads
+## EasyTcpServer
+```cs
+event EventHandler<Socket> ClientConnected
+event EventHandler<Socket> ClientDisconnected
+event EventHandler<Message> DataReceived
+event EventHandler<Exception> OnError
+EventHandler<RefusedClient> ClientRefused
+
+Encoding Encoding
+
+Encryption Encryption
+
+HashSet<string> BannedIPs = new HashSet<string>()
+
+start(string IP, ushort Port, int MaxConnections, Encryption Encryption, bool DualMode = false, int MaxDataSize = 10240)
+start(IPAddress IP, ushort Port, int MaxConnections, Encryption Encryption, bool DualMode = false, int MaxDataSize = 10240)
+Start(string IP, ushort Port, int MaxConnections, bool DualMode = false, int MaxDataSize = 10240)
+Start(IPAddress IP, ushort Port, int MaxConnections, bool DualMode = false, int MaxDataSize = 10240)
+
+IEnumerable<Socket> ConnectedClients
+
+int ConnectedClientsCount
+
+Socket Listener
+
+bool IsRunning
+
+Stop()
+
+Kick(Socket Client) 
+
+Ban(Socket Client)
+
+BroadcastEncrypted(short Data)
+BroadcastEncrypted(int Data)
+BroadcastEncrypted(long Data)
+BroadcastEncrypted(double Data)
+BroadcastEncrypted(float Data)
+BroadcastEncrypted(bool Data)
+BroadcastEncrypted(char Data)
+BroadcastEncrypted(string Data)
+BroadcastEncrypted(byte[] Data)
+
+Broadcast(short Data)
+Broadcast(int Data)
+Broadcast(long Data)
+Broadcast(double Data)
+Broadcast(float Data)
+Broadcast(bool Data)
+Broadcast(char Data)
+Broadcast(string Data)
+Broadcast(byte[] Data)
+
+SendEncrypted(Socket Client, short Data)
+SendEncrypted(Socket Client, int Data)
+SendEncrypted(Socket Client, long Data)
+SendEncrypted(Socket Client, double Data)
+SendEncrypted(Socket Client, float Data)
+SendEncrypted(Socket Client, bool Data)
+SendEncrypted(Socket Client, char Data)
+SendEncrypted(Socket Client, string Data)
+SendEncrypted(Socket Client, byte[] Data)
+
+Send(Socket Client, short Data)
+Send(Socket Client, int Data)
+Send(Socket Client, long Data)
+Send(Socket Client, double Data)
+Send(Socket Client, float Data)
+
+```
+
