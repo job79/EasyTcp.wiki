@@ -323,6 +323,116 @@ Message SendAndGetReply(Socket Client, short Data, TimeSpan Timeout)
 Message SendAndGetReply(Socket Client, int Data, TimeSpan Timeout)
 Message SendAndGetReply(Socket Client, long Data, TimeSpan Timeout)
 Message SendAndGetReply(Socket Client, double Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, float Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, bool Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, char Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, string Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, byte[] Data, TimeSpan Timeout)
+```
+## EasyTcpClient
+```cs
+Socket readonly Socket
 
+event EventHandler<Message> DataReceived
+event EventHandler<EasyTcpClient> OnDisconnect
+event EventHandler<Exception> OnError
+
+Encoding Encoding
+Encryption Encryption
+
+bool Connect(string IP, ushort Port, TimeSpan Timeout, Encryption Encryption, int MaxDataSize = 10240)
+bool Connect(IPAddress IP, ushort Port, TimeSpan Timeout, Encryption Encryption, int MaxDataSize = 10240)
+bool Connect(string IP, ushort Port, TimeSpan Timeout, int MaxDataSize = 10240)
+bool Connect(IPAddress IP, ushort Port, TimeSpan Timeout, int MaxDataSize = 10240)
+
+Disconnect(bool NotifyOnDisconnect = false)
+
+bool IsConnected
+
+SendEncrypted(short Data)
+SendEncrypted(int Data)
+SendEncrypted(long Data)
+SendEncrypted(double Data)
+SendEncrypted(float Data)
+SendEncrypted(bool Data)
+SendEncrypted(char Data)
+SendEncrypted(string Data)
+SendEncrypted(byte[] Data)
+
+Send(short Data)
+Send(int Data)
+Send(long Data)
+Send(double Data)
+Send(float Data)
+Send(bool Data)
+Send(char Data)
+Send(string Data)
+Send(byte[] Data)
+
+Message SendAndGetReplyEncrypted(short Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(int Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(long Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(double Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(float Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(bool Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(char Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(string Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(byte[] Data, TimeSpan Timeout)
+
+Message SendAndGetReply(short Data, TimeSpan Timeout)
+Message SendAndGetReply(int Data, TimeSpan Timeout)
+Message SendAndGetReply(long Data, TimeSpan Timeout)
+Message SendAndGetReply(double Data, TimeSpan Timeout)
+Message SendAndGetReply(float Data, TimeSpan Timeout)
+Message SendAndGetReply(bool Data, TimeSpan Timeout)
+Message SendAndGetReply(char Data, TimeSpan Timeout)
+Message SendAndGetReply(string Data, TimeSpan Timeout)
+Message SendAndGetReply(byte[] Data, TimeSpan Timeout)
 ```
 
+## Message
+```cs
+readonly Socket Socket
+readonly Encoding Encoding
+readonly Encryption Encryption
+
+byte[] Data
+byte[] DataDecrypted
+
+short GetShort
+short GetShortDecrypted
+
+int GetInt
+int GetIntDecrypted
+
+long GetLong
+long GetLongDecrypted
+
+double GetDouble
+double GetDoubleDecrypted
+
+float GetFloat
+float GetFloatDecrypted
+
+bool GetBool
+bool GetBoolDecrypted
+
+char GetChar
+char GetCharDecrypted
+
+string GetString
+string GetStringDecrypted
+
+ReplyEncrypted(short Data)
+ReplyEncrypted(int Data)
+ReplyEncrypted(long Data)
+ReplyEncrypted(double Data)
+ReplyEncrypted(float Data)
+ReplyEncrypted(bool Data)
+ReplyEncrypted(char Data)
+ReplyEncrypted(string Data)
+ReplyEncrypted(byte[] Data)
+
+Reply(short Data)
+Reply(int Data)
+```
