@@ -304,6 +304,25 @@ Send(Socket Client, int Data)
 Send(Socket Client, long Data)
 Send(Socket Client, double Data)
 Send(Socket Client, float Data)
+Send(Socket Client, bool Data)
+Send(Socket Client, char Data)
+Send(Socket Client, string Data)
+Send(Socket Client, byte[] Data)
+
+Message SendAndGetReplyEncrypted(Socket Client, short Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, int Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, long Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, double Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, float Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, bool Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, char Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, string Data, TimeSpan Timeout)
+Message SendAndGetReplyEncrypted(Socket Client, byte[] Data, TimeSpan Timeout)
+
+Message SendAndGetReply(Socket Client, short Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, int Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, long Data, TimeSpan Timeout)
+Message SendAndGetReply(Socket Client, double Data, TimeSpan Timeout)
 
 ```
 
