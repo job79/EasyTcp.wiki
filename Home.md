@@ -1,10 +1,8 @@
 Welcome to the EasyTcp wiki!
-I am working hard on te wiki, please wait for the more advanced stuff.
-
 First download the [nuget package](https://www.nuget.org/packages/EasyTcp/).
 
 # Getting started
-Add the namespace "EasyTcp" for the Message and Encryption class. The message class is used by the event handler DataReceived. The Encryption class is used when working with encryption.
+Add the namespace "EasyTcp" for the Message and Encryption class. The Message class is used by the event handler DataReceived. The Encryption class is used when working with encryption.
 
 Add the namespace "EasyTcp.Client" for the EasyTcpClient class.
 
@@ -69,7 +67,8 @@ namespace EasyTcpExampleClient
                 return;
             }
 
-            Client.Send("Hey server");        
+            Client.Send("Hey server");    
+            System.Threading.Tasks.Task.Delay(-1).Wait();//Don't exit the console.    
         }
     }
 }
@@ -88,6 +87,7 @@ static void Main(string[] args)
     Server.ClientDisconnected += ClientDisconnected;
 
     Server.Start(System.Net.IPAddress.Any, 999, 1000);
+    System.Threading.Tasks.Task.Delay(-1).Wait();//Don't exit the console.
 }
 
 private static void ClientDisconnected(object sender, Socket e)
@@ -114,6 +114,7 @@ static void Main(string[] args)
     Server.Ban(SOCKET);//Add client to the BannedIPs hashset and kick client.
 
     Server.Start(System.Net.IPAddress.Any, 999, 1000);
+    System.Threading.Tasks.Task.Delay(-1).Wait();//Don't exit the console.
 }
 
 private static void ClientRefused(object sender, RefusedClient e)
@@ -260,12 +261,12 @@ Encryption Encryption
 HashSet<string> BannedIPs = new HashSet<string>()
 
 //Start the server and overide encryption.
-start(string IP, ushort Port, int MaxConnections, Encryption Encryption, bool DualMode = false, int MaxDataSize = 10240)
-start(IPAddress IP, ushort Port, int MaxConnections, Encryption Encryption, bool DualMode = false, int MaxDataSize = 10240)
+start(string IP, ushort Port, int MaxConnections, Encryption Encryption, bool DualMode = false, ushort MaxDataSize = 10240)
+start(IPAddress IP, ushort Port, int MaxConnections, Encryption Encryption, bool DualMode = false, ushort MaxDataSize = 10240)
 
 //Start the server.
-Start(string IP, ushort Port, int MaxConnections, bool DualMode = false, int MaxDataSize = 10240)
-Start(IPAddress IP, ushort Port, int MaxConnections, bool DualMode = false, int MaxDataSize = 10240)
+Start(string IP, ushort Port, int MaxConnections, bool DualMode = false, ushort MaxDataSize = 10240)
+Start(IPAddress IP, ushort Port, int MaxConnections, bool DualMode = false, ushort MaxDataSize = 10240)
 
 //Return the ConnectedClients.
 IEnumerable<Socket> ConnectedClients
@@ -374,12 +375,12 @@ Encoding Encoding
 Encryption Encryption
 
 //Connect to server and set encryption.
-bool Connect(string IP, ushort Port, TimeSpan Timeout, Encryption Encryption, int MaxDataSize = 10240)
-bool Connect(IPAddress IP, ushort Port, TimeSpan Timeout, Encryption Encryption, int MaxDataSize = 10240)
+bool Connect(string IP, ushort Port, TimeSpan Timeout, Encryption Encryption, ushort MaxDataSize = 10240)
+bool Connect(IPAddress IP, ushort Port, TimeSpan Timeout, Encryption Encryption, ushort MaxDataSize = 10240)
 
 //Connect to server.
-bool Connect(string IP, ushort Port, TimeSpan Timeout, int MaxDataSize = 10240)
-bool Connect(IPAddress IP, ushort Port, TimeSpan Timeout, int MaxDataSize = 10240)
+bool Connect(string IP, ushort Port, TimeSpan Timeout, ushort MaxDataSize = 10240)
+bool Connect(IPAddress IP, ushort Port, TimeSpan Timeout, ushort MaxDataSize = 10240)
 
 //Disconnect from server.
 Disconnect(bool NotifyOnDisconnect = false)
