@@ -110,8 +110,8 @@ static void Main(string[] args)
     server.BannedIPs.Add("127.0.0.1");
     server.BannedIPs.Remove("127.0.0.1");
 
-    server.Kick(SOCKET);
-    server.Ban(SOCKET);//Add client to the BannedIPs hashset and kick client.
+    server.Kick(socket);
+    server.Ban(socket);//Add client to the BannedIPs hashset and kick client.
 
     server.Start(System.Net.IPAddress.Any, 999, 1000);
     System.Threading.Tasks.Task.Delay(-1).Wait();//Don't exit the console.
@@ -138,10 +138,10 @@ static void Main(string[] args)
     server.Start(System.Net.IPAddress.Any, 999, 1000);
 
     server.Broadcast("Hey clients!");//Send a message to all clients.
-    server.Send(SOCKET, "Hey client!");//Send a message to 1 client.
+    server.Send(socket, "Hey client!");//Send a message to 1 client.
 
     //Send a message to 1 client and return the next received message. This method will return null if time is expired.
-    Message e = server.SendAndGetReply(SOCKET, "Hey client, give me a reply!", TimeSpan.FromSeconds(1));
+    Message e = server.SendAndGetReply(socket, "Hey client, give me a reply!", TimeSpan.FromSeconds(1));
 
     foreach (Socket client in Server.ConnectedClients) { }//Get all connected clients.
     int connectedClientsCount = server.ConnectedClientsCount;//Get the number of connected clients.
