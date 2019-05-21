@@ -2,11 +2,11 @@ Welcome to the EasyTcp wiki!
 First download the [nuget package](https://www.nuget.org/packages/EasyTcp/).
 
 # Getting started
-Add the namespace "EasyTcp" for the Message and Encryption class. The Message class is used by the event handler DataReceived. The Encryption class is used when working with encryption.
+Use the namespace "EasyTcp" for the Message and Encryption class. The Message class is used by the event handler DataReceived. The Encryption class is used when working with encryption.
 
-Add the namespace "EasyTcp.Client" for the EasyTcpClient class.
+Use the namespace "EasyTcp.Client" for the EasyTcpClient class.
 
-Add the namespace "EasyTcp.Server" for the EasyTcpServer class;
+Use the namespace "EasyTcp.Server" for the EasyTcpServer class;
 
 Example of a simple server which print the length of the received data:
 ```cs
@@ -129,8 +129,8 @@ Other functions:
 static void Main(string[] args)
 {
     EasyTcpServer server = new EasyTcpServer();
-    //Display all exeptions that occurs inside the server when running.
-    //If not set the exeptions will be thrown.
+    //Display all exeptions that occurs inside the server while running.
+    //If not used, the exeptions will be thrown.
     server.OnError += (object sender, Exception ex)
        => Console.WriteLine(ex.Message);
 
